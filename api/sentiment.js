@@ -12,6 +12,7 @@ module.exports = async (req, res) => {
 
   if (req.method === 'POST') {
     try {
+      const startedAt = Date.now();
       const { text } = req.body;
 
       if (!text || typeof text !== 'string' || text.trim().length === 0) {
@@ -31,7 +32,7 @@ module.exports = async (req, res) => {
           sentiment: sentiment.label,
           confidence: sentiment.confidence,
           probabilities: sentiment.probabilities,
-          processingTime: '45ms',
+          processingTime: `${Date.now() - startedAt}ms`,
           text: text.substring(0, 100) // Limit text in response
         }
       };

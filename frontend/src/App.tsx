@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './styles/App.css';
 import SentimentAnalyzer from './components/SentimentAnalyzer';
-import { apiService } from './services/api';
+import { apiService, usesWordCheck } from './services/api';
 import { HealthStatus } from './types';
 
 const App: React.FC = () => {
@@ -148,30 +148,21 @@ const App: React.FC = () => {
         <div className="footer-content">
           <div className="footer-info">
             <p>
-              Powered by advanced machine learning • 
-              <strong> 97.4% accuracy</strong> • 
-              Trained on 74K+ samples
+              {usesWordCheck
+                ? 'This live version uses a simple word-based check. The machine learning version runs locally.'
+                : 'Powered by a scikit-learn model'}
             </p>
           </div>
           
           <div className="footer-links">
             <a 
-              href="https://github.com/your-repo/sentiment-web-app" 
+              href="https://github.com/huzaifajadoon700/-Sentiment-IQ" 
               target="_blank" 
               rel="noopener noreferrer"
               className="footer-link"
             >
               <i className="fab fa-github" />
               Source Code
-            </a>
-            <a 
-              href="/api/docs" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              <i className="fas fa-book" />
-              API Docs
             </a>
           </div>
         </div>

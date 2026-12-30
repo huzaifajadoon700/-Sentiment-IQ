@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { apiService, validateText, getSentimentEmoji } from '../services/api';
+import { apiService, usesWordCheck, validateText, getSentimentEmoji } from '../services/api';
 import { SentimentResult, AnalysisRequest } from '../types';
 import TextInput from './TextInput';
 import ResultDisplay from './ResultDisplay';
@@ -86,7 +86,7 @@ const SentimentAnalyzer: React.FC = () => {
     <div className="analyzer-container">
       <div className="analyzer-title">
         <h1>AI Sentiment Analysis</h1>
-        <p>Discover the emotional tone of any text with advanced machine learning</p>
+        <p>Find out whether a text is positive, negative or neutral</p>
       </div>
 
       <div className="input-section">
@@ -161,8 +161,9 @@ const SentimentAnalyzer: React.FC = () => {
             Model Information
           </h4>
           <p>
-            Powered by a Random Forest model with <strong>97.4% accuracy</strong> trained on 
-            74,000+ Twitter messages. Classifies text into Positive, Negative, or Neutral sentiments.
+            {usesWordCheck
+              ? 'This live version looks for positive and negative words. The full project uses a trained scikit-learn model, which runs locally.'
+              : 'Uses a trained scikit-learn model to classify text as positive, negative or neutral.'}
           </p>
         </div>
         
