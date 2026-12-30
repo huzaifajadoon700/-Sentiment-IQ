@@ -72,4 +72,4 @@ curl -X POST http://localhost:5000/api/sentiment/analyze \
 
 ## Author
 
-Huzaifa Jadoon. [LinkedIn](https://linkedin.com/in/hkjadoon) · [Fiverr](https://www.fiverr.com/huzaifakhan155)
+Huzaifa Jadoon. [LinkedIn](https://linkedin.com/in/hkjadoon)
