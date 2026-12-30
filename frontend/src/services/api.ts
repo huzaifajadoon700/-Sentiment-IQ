@@ -14,7 +14,8 @@ import {
 } from '../types';
 
 // The deployed site calls the serverless functions on its own address.
-const DEFAULT_API_URL = process.env.NODE_ENV === 'production' ? '' : 'http://localhost:5000';
+const API_URL =
+  process.env.NODE_ENV === 'production' ? '' : process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 // True when the site uses the word-based check instead of the trained model.
 export const usesWordCheck = process.env.NODE_ENV === 'production';
@@ -24,7 +25,7 @@ class ApiService {
   private baseURL: string;
 
   constructor() {
-    this.baseURL = process.env.REACT_APP_API_URL || DEFAULT_API_URL;
+    this.baseURL = API_URL;
     
     this.api = axios.create({
       baseURL: this.baseURL,
